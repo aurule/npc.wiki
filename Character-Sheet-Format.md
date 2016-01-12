@@ -1,0 +1,112 @@
+# Character Format Spec
+
+The character sheets used with npc are plain text documents in UTF-8. The have multiple sections for the different game stats, and one special section at the beginning for a public description.
+
+The npc typically ignores everything outside of the description. The exception is the `lint` command, which parses structures within the rest of the file when linting certain character types.
+
+## Description
+
+The description is everything that comes before the first section block. A block starts with a single line contaiing a word surrounded by dashes, like `--Notes--` or `--Stats--`. The description can have as much plain text as you want, and supports tags that let you add parseable information.
+
+## Name
+
+The character's primary name is derived from the filename. The entire base name is considered, up to the delimiter: a space, a dash, and another space (` - `). Everything after that in the filename is assumed to be a GM-only note and is ignored. This name can be overridden using the `@realname` tag and more names can be added with `@name` tags.
+
+## Summary
+
+Plain text in the description is stored as a public character summary. It should be no longer than one paragraph, excluding tags, and will be dumped verbatim in any character listings.
+
+## Tags
+
+Within the summary, various tags are recognized for including special information. Each must be on its own line, and not indented.
+
+For the most part, when a tag is present multiple times, all of the values are stored.
+
+### @type [creature type]
+
+Designates the character's creature type. Not case-sensitive, but the capitalization used will be shown in any generated NPC list.
+
+Recognized types:
+
+* Human
+* Changeling
+* Fetch
+* Goblin
+
+Other types are allowed, but no special linting or output formatting will be attempted.
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/2/24/Warning_icon.svg" alt="Warning" height="32px" width="32px"> Right now, only the first `@type` tag is considered when processing the file. This might change in the future to support hybrid characters, but don't hold your breath.
+
+### @faketype [creature type]
+
+Indicates that the character is pretending to be a different creature type. Useful when they're (successfully) hiding their true nature. When this tag is present, its value is used instead of `@type` in a generated character listing.
+
+Unlike most tags, multiple `@faketype` tags will overwrite each other, and the last one in the file is what's used.
+
+### @name [name]
+
+Adds a name for this character. Appropriate for nicknames and such. The text should include where the name is used.
+
+### @realname [name]
+
+Sets the character's primary name, overriding the value that was extracted from the filename. The old value is lost.
+
+Unlike most tags, multiple `@realname` tags will overwrite each other, and the last one in the file is what's.
+
+### @group [group name]
+
+Marks the character as a member of the named group. It does not imply that they have any merits related to the group (Status, Goodwill, etc.), but simply that they are connected to that group in some way.
+
+### @rank [rank name]
+
+Names the character's rank, position, role, etc. within a group. It applies its value to the most recent `@group` (or derivative) tag above it and is ignored entirely if there is no such tag.
+
+### @appearance [description]
+
+Describes the character's physical appearance.
+
+### @dead (details)
+
+This tag's presence indicates that the character has died. Optionally, details can be added to specify how or when they died.
+
+### @foreign [location]
+
+Indicates that the character lives in a location other than the main campaign setting. If the game spans a large geographic area, this tag may be needed for *all* characters.
+
+## Changeling-Specific Tags
+
+These tags are designed to work with Changeling characters, and are ignored for all other character types.
+
+### @seeming [seeming name]
+
+Names the character's Seeming. Make sure it's in the default Seemings and Kiths file, or in the custom file supplied via settings.
+
+### @kith [kith name]
+
+Names the character's kith. Make sure it's in the default Seemings and Kiths file, or in the custom file supplied via settings.
+
+### @changeling \[seeming\] \[kith\]
+
+Shortcut for the following:
+
+```
+@type Changeling
+@seeming [seeming]
+@kith [kith]
+```
+
+### @court [court name]
+
+Derivative of `@group`. Specifies that the character belongs to the named court, and has at least one dot in the relevant Mantle merit.
+
+### @motley [motley name]
+
+Derivative of `@group`. Names the motley that the character is bound to by a special pledge.
+
+### @mask [description]
+
+Derivative of `@appearance`. Describes the character's mundane appearance.
+
+### @mien [description]
+
+Derivative of `@appearance`. Describes the character's magical appearance to those able to perceive their faerie Mien.
