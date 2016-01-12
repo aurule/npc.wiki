@@ -1,0 +1,1 @@
+Welcome to the npc wiki! The pages here provide in-depth information and explanations about the workings of npc, and the files it works with.
