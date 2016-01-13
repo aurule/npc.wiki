@@ -110,3 +110,11 @@ Derivative of `@appearance`. Describes the character's mundane appearance.
 ### @mien [description]
 
 Derivative of `@appearance`. Describes the character's magical appearance to those able to perceive their faerie Mien.
+
+## Directives
+
+Directives are just like tags, but instead of adding information about the character, they change the way the character is processed.
+
+### @skip
+
+Indicates that the character should not appear in any generated character listings. The character will still appear in the output of the `dump`, however.
