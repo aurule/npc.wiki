@@ -41,7 +41,7 @@ Other types are allowed, but no special linting or output formatting will be att
 
 Indicates that the character is pretending to be a different creature type. Useful when they're (successfully) hiding their true nature. When this tag is present, its value is used instead of `@type` in a generated character listing.
 
-Unlike most tags, multiple `@faketype` tags will overwrite each other, and the last one in the file is what's used.
+When multiple `@faketype` tags are included, all of their values are added to the character. When a character listing is generated, the list of fake types entirely replaces the list from any `@type` tags.
 
 ### @name [name]
 
