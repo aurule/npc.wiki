@@ -6,7 +6,7 @@ The npc typically ignores everything outside of the description. The exception i
 
 ## Description
 
-The description is everything that comes before the first section block. A block starts with a single line contaiing a word surrounded by dashes, like `--Notes--` or `--Stats--`. The description can have as much plain text as you want, and supports tags that let you add parseable information.
+The description is everything that comes before the first section block. A block starts with a single line containing a word surrounded by dashes, like `--Notes--` or `--Stats--`. The description can have as much plain text as you want, and supports tags that let you add parseable information.
 
 ## Name
 
@@ -49,7 +49,7 @@ Adds a name for this character. Appropriate for nicknames and such. The text sho
 
 ### @realname [name]
 
-Sets the character's primary name, overriding the value that was extracted from the filename. The old value is lost.
+Sets the character's primary name, overriding the value that was extracted from the filename. The old value is lost, so if you want use the character's nickname as their filename, you will need to manually add that nickname using an `@name` tag.
 
 Unlike most tags, multiple `@realname` tags will overwrite each other, and the last one in the file is what's.
 
@@ -75,7 +75,9 @@ Indicates that the character lives in a location other than the main campaign se
 
 ## Changeling-Specific Tags
 
-These tags are designed to work with Changeling characters, and are ignored for all other character types.
+These tags store information that is unique to Changeling characters and are ignored when processing all other character types. The data in these tags is still stored, however, and will be present in the output of the `dump` command. The data will also be present in a json-formatted character listing.
+
+To make use of changeling-specific tags, be sure to include `@type Changeling` in the character file.
 
 ### @seeming [seeming name]
 
@@ -97,11 +99,15 @@ Shortcut for the following:
 
 ### @court [court name]
 
-Derivative of `@group`. Specifies that the character belongs to the named court, and has at least one dot in the relevant Mantle merit.
+Derivative of `@group`. Specifies that the character belongs to the named court, and has at least one dot in the related Mantle merit.
+
+When present, the character's Court is displayed before any other group memberships.
 
 ### @motley [motley name]
 
 Derivative of `@group`. Names the motley that the character is bound to by a special pledge.
+
+When present, the character's Motley is displayed after their Court, and before any other groups.
 
 ### @mask [description]
 
