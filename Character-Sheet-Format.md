@@ -53,6 +53,10 @@ Sets the character's primary name, overriding the value that was extracted from 
 
 Unlike most tags, multiple `@realname` tags will overwrite each other, and the last one in the file is what's.
 
+### @title [title]
+
+Add an honorific title for the character.
+
 ### @group [group name]
 
 Marks the character as a member of the named group. It does not imply that they have any merits related to the group (Status, Goodwill, etc.), but simply that they are connected to that group in some way.
