@@ -1,8 +1,6 @@
-# NPC Listings
-
 The NPC listings created by the `list` command are a handy way to get displayable versions of every character into one place, like a campaign website. Here's how they work under the hood.
 
-## Gathering the Files
+# Gathering the Files
 
 The characters in a listing are modified slightly before being passed to the formatter.
 
@@ -12,21 +10,21 @@ The characters in a listing are modified slightly before being passed to the for
 
 After all the files have been gathered, they are sorted alphabetically by the last word in their main name.
 
-## Output Formats
+# Output Formats
 
 There are currently two supported output formats: JSON and Markdown. Each one is designed to create a different kind of listing.
 
-### JSON Listings
+## JSON Listings
 
 [JSON](http://www.json.org/) listings are the simplest. They simply contain the character data after it's been gathered. This format is designed to be used for passing this data to other programs for further manipulation.
 
 Metadata in a JSON listing is simply an extra dict. It will always have a key named `meta` with a value of `True` so that it can easily be recognized.
 
-### Markdown Listings
+## Markdown Listings
 
 [Markdown](https://en.wikipedia.org/wiki/Markdown) listings are more involved and are designed to create readable web pages after being put through a markdown parser. NPC uses basic Markdown syntax, so the generated listing should work fine with whatever parser you use.
 
-#### Metadata
+### Metadata
 
 The metadata in a Markdown listing can be included as YAML Front Matter or [MultiMarkdown metadata](https://github.com/fletcher/MultiMarkdown/wiki/MultiMarkdown-Syntax-Guide#metadata). YAML front matter appears like this:
 
@@ -44,7 +42,7 @@ Title: NPC Listing
 Created: 2016-02-14T16:12:49.359675
 ```
 
-#### General Format
+### General Format
 
 The details of each character are written to the listing based on their type (or fake type, if that was provided). Tags that are unique to a different type are not included in the output, even if they appear in the sheet.
 
@@ -80,7 +78,7 @@ Member of SPECTRE (Groupie)
 A devilishly evil man, forever battling a British spy.
 ```
 
-#### Changeling Characters
+### Changeling Characters
 
 If Dr. Evil were kidnapped by a mad Faerie and returned as a Changeling (bear with me), his sheet might instead look like this:
 
@@ -118,7 +116,7 @@ Member of Evil League of Evil (Pre-Founding Non-Member), SPECTRE (Groupie)
 A devilishly evil man, forever battling a British spy. Now doubly evil!
 ```
 
-## More About Metadata
+# More About Metadata
 
 Automatic fields: title, created
 

@@ -1,28 +1,26 @@
-# Character Format Spec
-
 The character sheets used with npc are plain text documents in UTF-8. The have multiple sections for the different game stats, and one special section at the beginning for a public description.
 
 The npc typically ignores everything outside of the description. The exception is the `lint` command, which parses structures within the rest of the file when linting certain character types.
 
-## Description
+# Description
 
 The description is everything that comes before the first section block. A block starts with a single line containing a word surrounded by dashes, like `--Notes--` or `--Stats--`. The description can have as much plain text as you want, and supports tags that let you add parseable information.
 
-## Name
+# Name
 
 The character's primary name is derived from the filename. The entire base name is considered, up to the delimiter: a space, a dash, and another space (` - `). Everything after that in the filename is assumed to be a GM-only note and is ignored. This name can be overridden using the `@realname` tag and more names can be added with `@name` tags.
 
-## Summary
+# Summary
 
 Plain text in the description is stored as a public character summary. It should be no longer than one paragraph, excluding tags, and will be dumped verbatim in any character listings.
 
-## Tags
+# Tags
 
 Within the summary, various tags are recognized for including special information. Each must be on its own line, and not indented.
 
 For the most part, when a tag is present multiple times, all of the values are stored.
 
-### @type [creature type]
+## @type [creature type]
 
 Designates the character's creature type. Not case-sensitive, but the capitalization used will be shown in any generated NPC list.
 
@@ -37,31 +35,31 @@ Other types are allowed, but no special linting or output formatting will be att
 
 <img src="https://upload.wikimedia.org/wikipedia/commons/2/24/Warning_icon.svg" alt="Warning" height="32px" width="32px"> Right now, only the first `@type` tag is considered when processing the file. This might change in the future to support hybrid characters, but don't hold your breath.
 
-### @faketype [creature type]
+## @faketype [creature type]
 
 Indicates that the character is pretending to be a different creature type. Useful when they're (successfully) hiding their true nature. When this tag is present, its value is used instead of `@type` in a generated character listing.
 
 When multiple `@faketype` tags are included, all of their values are added to the character. When a character listing is generated, the list of fake types entirely replaces the list from any `@type` tags.
 
-### @name [name]
+## @name [name]
 
 Adds a name for this character. Appropriate for nicknames and such. The text should include where the name is used.
 
-### @realname [name]
+## @realname [name]
 
 Sets the character's primary name, overriding the value that was extracted from the filename. The old value is lost, so if you want use the character's nickname as their filename, you will need to manually add that nickname using an `@name` tag.
 
 Unlike most tags, multiple `@realname` tags will overwrite each other, and the last one in the file is what's.
 
-### @title [title]
+## @title [title]
 
 Add an honorific title for the character.
 
-### @group [group name]
+## @group [group name]
 
 Marks the character as a member of the named group. It does not imply that they have any merits related to the group (Status, Goodwill, etc.), but simply that they are connected to that group in some way.
 
-### @rank [rank name]
+## @rank [rank name]
 
 Names the character's rank, position, role, etc. within a group. It applies its value to the most recent `@group` (or derivative) tag above it and is ignored entirely if there is no such tag.
 
@@ -69,29 +67,29 @@ Names the character's rank, position, role, etc. within a group. It applies its 
 
 Describes the character's physical appearance.
 
-### @dead (details)
+## @dead (details)
 
 This tag's presence indicates that the character has died. Optionally, details can be added to specify how or when they died.
 
-### @foreign [location]
+## @foreign [location]
 
 Indicates that the character lives in a location other than the main campaign setting. If the game spans a large geographic area, this tag may be needed for *all* characters.
 
-## Changeling-Specific Tags
+# Changeling-Specific Tags
 
 These tags store information that is unique to Changeling characters and are ignored when processing all other character types. The data in these tags is still stored, however, and will be present in the output of the `dump` command. The data will also be present in a json-formatted character listing.
 
 To make use of changeling-specific tags, be sure to include `@type Changeling` in the character file.
 
-### @seeming [seeming name]
+## @seeming [seeming name]
 
 Names the character's Seeming. Make sure it's in the default Seemings and Kiths file, or in the custom file supplied via settings.
 
-### @kith [kith name]
+## @kith [kith name]
 
 Names the character's kith. Make sure it's in the default Seemings and Kiths file, or in the custom file supplied via settings.
 
-### @changeling \[seeming\] \[kith\]
+## @changeling \[seeming\] \[kith\]
 
 Shortcut for the following:
 
@@ -101,30 +99,30 @@ Shortcut for the following:
 @kith [kith]
 ```
 
-### @court [court name]
+## @court [court name]
 
 Derivative of `@group`. Specifies that the character belongs to the named court, and has at least one dot in the related Mantle merit.
 
 When present, the character's Court is displayed before any other group memberships.
 
-### @motley [motley name]
+## @motley [motley name]
 
 Derivative of `@group`. Names the motley that the character is bound to by a special pledge.
 
 When present, the character's Motley is displayed after their Court, and before any other groups.
 
-### @mask [description]
+## @mask [description]
 
 Derivative of `@appearance`. Describes the character's mundane appearance.
 
-### @mien [description]
+## @mien [description]
 
 Derivative of `@appearance`. Describes the character's magical appearance to those able to perceive their faerie Mien.
 
-## Directives
+# Directives
 
 Directives are just like tags, but instead of adding information about the character, they change the way the character is processed.
 
-### @skip
+## @skip
 
 Indicates that the character should not appear in any generated character listings. The character will still appear in the output of the `dump`, however.
