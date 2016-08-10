@@ -10,10 +10,6 @@ The description is everything that comes before the first section block. A block
 
 The character's primary name is derived from the filename. The entire base name is considered, up to the delimiter: a space, a dash, and another space (` - `). Everything after that in the filename is assumed to be a GM-only note and is ignored. This name can be overridden using the `@realname` tag and more names can be added with `@name` tags.
 
-# Summary
-
-Plain text in the description is stored as a public character summary. It should be no longer than one paragraph, excluding tags, and will be dumped verbatim in any character listings.
-
 # Tags
 
 Within the summary, various tags are recognized for including special information. Each must be on its own line, and not indented.
@@ -31,9 +27,9 @@ Recognized types:
 * Fetch
 * Goblin
 
-Other types are allowed, but no special linting or output formatting will be attempted.
-
 <img src="https://upload.wikimedia.org/wikipedia/commons/2/24/Warning_icon.svg" alt="Warning" height="32px" width="32px"> Right now, only the first `@type` tag is considered when processing the file. This might change in the future to support hybrid characters, but don't hold your breath.
+
+Linting is generally supported for all types, with special linting available for Changeling characters. Other types can be added by putting a new key into settings.
 
 ## @faketype [creature type]
 
@@ -49,7 +45,7 @@ Adds a name for this character. Appropriate for nicknames and such. The text sho
 
 Sets the character's primary name, overriding the value that was extracted from the filename. The old value is lost, so if you want use the character's nickname as their filename, you will need to manually add that nickname using an `@name` tag.
 
-Unlike most tags, multiple `@realname` tags will overwrite each other, and the last one in the file is what's.
+Unlike most tags, multiple `@realname` tags will overwrite each other. The last one in the file wins.
 
 ## @title [title]
 
@@ -57,7 +53,7 @@ Add an honorific title for the character.
 
 ## @group [group name]
 
-Marks the character as a member of the named group. It does not imply that they have any merits related to the group (Status, Goodwill, etc.), but simply that they are connected to that group in some way.
+Marks the character as a member of the named group. It does not imply that they have any merits related to the group (Status, Goodwill, etc.), but simply that they are connected to it in some way.
 
 ## @rank [rank name]
 
