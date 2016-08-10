@@ -63,7 +63,7 @@ Marks the character as a member of the named group. It does not imply that they 
 
 Names the character's rank, position, role, etc. within a group. It applies its value to the most recent `@group` (or derivative) tag above it and is ignored entirely if there is no such tag.
 
-### @appearance [description]
+## @appearance [description]
 
 Describes the character's physical appearance.
 
@@ -74,6 +74,10 @@ This tag's presence indicates that the character has died. Optionally, details c
 ## @foreign [location]
 
 Indicates that the character lives in a location other than the main campaign setting. If the game spans a large geographic area, this tag may be needed for *all* characters.
+
+## @wanderer
+
+Indicates that the character has no permanent home.
 
 # Changeling-Specific Tags
 
