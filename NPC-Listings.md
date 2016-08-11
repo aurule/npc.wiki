@@ -37,7 +37,7 @@ created: 2016-02-14T16:12:49.359675
 
 And MultiMarkdown Metadata appears like this:
 
-```markdown
+```
 Title: NPC Listing
 Created: 2016-02-14T16:12:49.359675
 ```
@@ -75,7 +75,7 @@ Member of SPECTRE (Groupie)
 
 *Appearance:* Bald, with a scar down his cheek and cocky eyebrow.
 
-A devilishly evil man, forever battling a British spy.
+*Notes:* A devilishly evil man, forever battling a British spy.
 ```
 
 ### Changeling Characters
@@ -113,7 +113,7 @@ Member of Evil League of Evil (Pre-Founding Non-Member), SPECTRE (Groupie)
 *Mien:* His body is completely depilated, with permanent eyebrows of dried blood. The scar on his cheek is an angry purple, and his eyes burn icy blue with resentment for the world.
 *Mask:* Bald, with a scar down his cheek and cocky eyebrow.
 
-A devilishly evil man, forever battling a British spy. Now doubly evil!
+*Notes:* A devilishly evil man, forever battling a British spy. Now doubly evil!
 ```
 
 # More About Metadata
