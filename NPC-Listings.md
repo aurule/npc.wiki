@@ -8,11 +8,11 @@ The characters in a listing are modified slightly before being passed to the for
 2. The `@type` is replaced by the contents of the `@faketype` tag.
 3. Any characters that still have no `@type` tag are given the "Unknown" type. The character file is not changed.
 
-After all the files have been gathered, they are sorted alphabetically by the last word in their main name.
+After all the files have been gathered, they are sorted as requested, by either first or last name.
 
 # Output Formats
 
-There are currently two supported output formats: JSON and Markdown. Each one is designed to create a different kind of listing.
+There are three supported formats right now: JSON, Markdown, and HTML. Each one is designed to create a different kind of listing. The Markdown and HTML formats use templates to create their output, so the content can be changed by supplying a different template in your settings. The descriptions here cover the default templates.
 
 ## JSON Listings
 
@@ -31,7 +31,7 @@ The metadata in a Markdown listing can be included as YAML Front Matter or [Mult
 ```yaml
 ---
 title: NPC Listing
-created: 2016-02-14T16:12:49.359675
+created: Mon, Aug 15 11:35 AM
 ---
 ```
 
@@ -115,6 +115,55 @@ Member of Evil League of Evil (Pre-Founding Non-Member), SPECTRE (Groupie)
 
 *Notes:* A devilishly evil man, forever battling a British spy. Now doubly evil!
 ```
+
+## HTML Listings
+
+HTML listings are similar to what would happen after putting the Markdown listing through a markdown processor. They differ in a few key ways, however.
+
+### Metadata
+
+Metadata is inserted using `<meta>` tags in HTML listings, one per metadata element. The `title` metadata is put in a `<title>` element instead, since that's what it's there for. In addition, a <meta charset=""> element is always present, regardless of whether metadata is requested. This is to help browsers render the page correctly. A sample metadata block might look like this:
+
+```html
+<html>
+<head>
+    <title>NPC Listing</title>
+    <meta name="created" content="Mon, Aug 15 11:35 AM" />
+    <meta charset="ascii" />
+</head>
+```
+
+### Character Entries
+
+Unlike Markdown listings, the character entries in an HTML listing are broken down into alphabetical sections. Otherwise, they're mostly the same. Any markdown in the description or the `@appearance`, `@mien`, `@mask`, or `@dead` tags is converted to HTML during output. Markdown in other tags is not processed.
+
+Using the same example as before, a human entry would have this structure:
+
+```html
+<h2>E</h2>
+<h3>Dr. Evil</h3>
+
+<div><em>AKA Douglas Powers, not widely known</em></div>
+<div>Human, Evil League of Evil (Pre-Founding Non-Member)</div>
+<div>SPECTRE (Groupie)</div>
+
+<p><em>Appearance:</em> Bald, with a scar down his cheek and cocky eyebrow.</p>
+<p><em>Notes:</em> A devilishly evil man, forever battling a British spy.</p>
+```
+
+And it would be rendered like this:
+
+> ## E
+> 
+> ### Dr. Evil
+> 
+> *AKA Douglas Powers, not widely known*  
+> Human, Evil League of Evil (Pre-Founding Non-Member)  
+> SPECTRE (Groupie)
+> 
+> *Appearance:* Bald, with a scar down his cheek and cocky eyebrow.
+> 
+> *Notes:* A devilishly evil man, forever battling a British spy.
 
 # More About Metadata
 
