@@ -200,8 +200,3 @@ And be rendered like this:
 > 
 > *Notes:* A devilishly evil man, forever battling a British spy. Now doubly evil!
 
-# More About Metadata
-
-Automatic fields: title, created
-
-
