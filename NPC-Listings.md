@@ -165,6 +165,41 @@ And it would be rendered like this:
 > 
 > *Notes:* A devilishly evil man, forever battling a British spy.
 
+### Changeling Entries
+
+Still with the same example, a changeling entry would would have this markup:
+
+```html
+<h2>E</h2>
+<h3>Dr. Evil</h3>
+
+<div><em>AKA Douglas Powers, not widely known</em></div>
+<div>Changeling, AWM Motley, Summer Court</div>
+<div>Wizened Chatelaine</div>
+<div>Evil League of Evil (Pre-Founding Non-Member), SPECTRE (Groupie)</div>
+
+<p><em>Mien:</em> His body is completely depilated, with permanent eyebrows of dried blood. The scar on his cheek is an angry purple, and his eyes burn icy blue with resentment for the world.</p>
+<p><em>Mask:</em> Bald, with a scar down his cheek and cocky eyebrow.</p>
+<p><em>Notes:</em> A devilishly evil man, forever battling a British spy. Now doubly evil!</p>
+```
+
+And be rendered like this:
+
+> ## E
+> 
+> ### Dr. Evil
+> 
+> *AKA Douglas Powers, not widely known*  
+> Changeling, AWM Motley, Summer Court
+> Wizeend Chatelaine
+> Evil League of Evil (Pre-Founding Non-Member), SPECTRE (Groupie)
+> 
+> *Mien:* His body is completely depilated, with permanent eyebrows of dried blood. The scar on his cheek is an angry purple, and his eyes burn icy blue with resentment for the world.
+> 
+> *Mask:* Bald, with a scar down his cheek and cocky eyebrow.
+> 
+> *Notes:* A devilishly evil man, forever battling a British spy. Now doubly evil!
+
 # More About Metadata
 
 Automatic fields: title, created
