@@ -1,5 +1,21 @@
 The NPC listings created by the `list` command are a handy way to get displayable versions of every character into one place, like a campaign website. Here's how they work under the hood.
 
+<!-- MarkdownTOC autolink="true" bracket="round" depth=3 -->
+
+- [Gathering the Files](#gathering-the-files)
+- [Output Formats](#output-formats)
+    - [JSON Listings](#json-listings)
+    - [Markdown Listings](#markdown-listings)
+        - [Metadata](#metadata)
+        - [General Format](#general-format)
+        - [Changeling Characters](#changeling-characters)
+    - [HTML Listings](#html-listings)
+        - [Metadata](#metadata-1)
+        - [General Format](#general-format-1)
+        - [Changeling Characters](#changeling-characters-1)
+
+<!-- /MarkdownTOC -->
+
 # Gathering the Files
 
 The characters in a listing are modified slightly before being passed to the formatter.
@@ -31,6 +47,7 @@ One caveat is that the formatter isn't smart enough to put spaces at the end of 
 The metadata in a Markdown listing can be included as YAML Front Matter or [MultiMarkdown metadata](https://github.com/fletcher/MultiMarkdown/wiki/MultiMarkdown-Syntax-Guide#metadata). YAML front matter appears like this:
 
 ```yaml
+
 ---
 title: NPC Listing
 created: Mon, Aug 15 11:35 AM
@@ -135,7 +152,7 @@ Metadata is inserted using `<meta>` tags in HTML listings, one per metadata elem
 </head>
 ```
 
-### Character Entries
+### General Format
 
 Unlike Markdown listings, the character entries in an HTML listing are broken down into alphabetical sections. Otherwise, they're mostly the same. Any markdown in the description or the `@appearance`, `@mien`, `@mask`, or `@dead` tags is converted to HTML during output. Markdown in other tags is not processed.
 
@@ -167,7 +184,7 @@ And it would be rendered like this:
 > 
 > *Notes:* A devilishly evil man, forever battling a British spy.
 
-### Changeling Entries
+### Changeling Characters
 
 Still with the same example, a changeling entry would would have this markup:
 
