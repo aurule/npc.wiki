@@ -24,6 +24,8 @@ Metadata in a JSON listing is simply an extra dict. It will always have a key na
 
 [Markdown](https://en.wikipedia.org/wiki/Markdown) listings are more involved and are designed to create readable web pages after being put through a markdown parser. NPC uses basic Markdown syntax, so the generated listing should work fine with whatever parser you use.
 
+One caveat is that the formatter isn't smart enough to put spaces at the end of lines to indicate a newline. What that means for the output is that multiple consecutive lines will be look fine in text form, but wind up as one paragraph when the list is processed by Markdown. To avoid that, use a parser that supports GitHub-style line endings, i.e. a `<br>` for every newline.
+
 ### Metadata
 
 The metadata in a Markdown listing can be included as YAML Front Matter or [MultiMarkdown metadata](https://github.com/fletcher/MultiMarkdown/wiki/MultiMarkdown-Syntax-Guide#metadata). YAML front matter appears like this:
