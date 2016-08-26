@@ -13,6 +13,7 @@ The NPC listings created by the `list` command are a handy way to get displayabl
         - [Metadata](#metadata-1)
         - [General Format](#general-format-1)
         - [Changeling Characters](#changeling-characters-1)
+        - [Markdown Handling](#markdown-handling)
 
 <!-- /MarkdownTOC -->
 
@@ -219,3 +220,6 @@ And be rendered like this:
 > 
 > *Notes:* A devilishly evil man, forever battling a British spy. Now doubly evil!
 
+### Markdown Handling
+
+As said above, markdown in the description, `@appearance`, `@mien`, `@mask`, and `@dead` tags is processed into HTML when creating a listing.
