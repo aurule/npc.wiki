@@ -126,3 +126,19 @@ Directives are just like tags, but instead of adding information about the chara
 ## @skip
 
 Indicates that the character should not appear in any generated character listings. The character will still appear in the output of the `dump`, however.
+
+## @hide [tag name]
+
+Suppresses a tag from appearing for the character within generated character listings. The tag info will still appear in the output of `dump`.
+
+The tag name must be specified without the `@` sign in front. To hide multiple tags, use the `@hide` directive multiple times.
+
+## @hidegroup [group name]
+
+Suppresses a named group from appearing anywhere for the character in generated listings. The group will still appear in the output of `dump`.
+
+## @hideranks [group name]
+
+Suppresses the character's ranks in the named group from appearing in generated listings. The ranks will still appear in the output of `dump`.
+
+Individual ranks cannot be hidden while letting the rest appear. Either all ranks for a certain group are hidden, or all are shown.
