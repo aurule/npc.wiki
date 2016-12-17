@@ -142,3 +142,9 @@ Suppresses a named group from appearing anywhere for the character in generated 
 Suppresses the character's ranks in the named group from appearing in generated listings. The ranks will still appear in the output of `dump`.
 
 Individual ranks cannot be hidden while letting the rest appear. Either all ranks for a certain group are hidden, or all are shown.
+
+# Comments
+
+## @#
+
+If a line starts with `@#`, it will be omitted from the parsed character entirely. To comment out a tag, just add the `#` after the existing `@`.
