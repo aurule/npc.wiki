@@ -111,6 +111,12 @@ Derivative of `@group`. Names the motley that the character is bound to by a spe
 
 When present, the character's Motley is displayed after their Court, and before any other groups.
 
+## @entitlement [entitlement name]
+
+Derivative of `@group`. Names the entitlement that the character is belongs to.
+
+When present, the character's entitlement is displayed before other groups.
+
 ## @mask [description]
 
 Derivative of `@appearance`. Describes the character's mundane appearance.
