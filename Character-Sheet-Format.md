@@ -103,7 +103,7 @@ Shortcut for the following:
 
 Derivative of `@group`. Specifies that the character belongs to the named court, and has at least one dot in the related Mantle merit.
 
-When present, the character's Court is displayed before any other group memberships.
+When present, the character's Court is displayed before any other group memberships. When not present, the text "Courtless" is shown instead.
 
 ## @motley [motley name]
 
