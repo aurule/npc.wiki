@@ -105,6 +105,12 @@ Derivative of `@group`. Specifies that the character belongs to the named court,
 
 When present, the character's Court is displayed before any other group memberships. When not present, the text "Courtless" is shown instead.
 
+## @freehold [freehold name]
+
+Names the freehold that the character belongs to, either by fealty pledge or common association. This is not a group-like tag -- freeholders have ranks within their court instead of directly within the freehold.
+
+When present, the character's freehold is displayed immediately after their court (or courtless status).
+
 ## @motley [motley name]
 
 Derivative of `@group`. Names the motley that the character is bound to by a special pledge.
