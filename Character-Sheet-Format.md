@@ -67,9 +67,15 @@ Describes the character's physical appearance.
 
 This tag's presence indicates that the character has died. Optionally, details can be added to specify how or when they died.
 
-## @foreign [location]
+## @foreign [place]
 
-Indicates that the character lives in a location other than the main campaign setting. If the game spans a large geographic area, this tag may be needed for *all* characters.
+Indicates that the character lives in a place other than the main campaign setting. If the game spans a large geographic area, you may want to use the `location` tag instead.
+
+## @location [place]
+
+*Added in 1.3.1*
+
+Indicates that the character lives in a specific location within the main campaign setting. If the game spans a large geographic area, this tag may be needed for *all* characters.
 
 ## @wanderer
 
