@@ -14,6 +14,7 @@ The NPC listings created by the `list` command are a handy way to get displayabl
         - [General Format](#general-format-1)
         - [Changeling Characters](#changeling-characters-1)
         - [Markdown Handling](#markdown-handling)
+    - [Sections and Footers](#sections-and-footers)
 
 <!-- /MarkdownTOC -->
 
@@ -87,7 +88,7 @@ A devilishly evil man, forever battling a British spy.
 The listing would appear like this:
 
 ```markdown
-# Dr. Evil
+## Dr. Evil
 
 *AKA Douglas Powers, not widely known*
 Human, Evil League of Evil (Pre-Founding Non-Member)
@@ -123,7 +124,7 @@ A devilishly evil man, forever battling a British spy. Now doubly evil!
 His listing would then appear as this:
 
 ```markdown
-# Dr. Evil
+## Dr. Evil
 
 *AKA Douglas Powers, not widely known*
 Changeling, AWM Motley, Summer Court
@@ -210,8 +211,8 @@ And be rendered like this:
 > ### Dr. Evil
 > 
 > *AKA Douglas Powers, not widely known*  
-> Changeling, AWM Motley, Summer Court
-> Wizeend Chatelaine
+> Changeling, AWM Motley, Summer Court  
+> Wizened Chatelaine  
 > Evil League of Evil (Pre-Founding Non-Member), SPECTRE (Groupie)
 > 
 > *Mien:* His body is completely depilated, with permanent eyebrows of dried blood. The scar on his cheek is an angry purple, and his eyes burn icy blue with resentment for the world.
@@ -222,4 +223,8 @@ And be rendered like this:
 
 ### Markdown Handling
 
-As said above, markdown in the description, `@appearance`, `@mien`, `@mask`, and `@dead` tags is processed into HTML when creating a listing.
+Any markdown-formatted text in the description, `@appearance`, `@mien`, `@mask`, and `@dead` tags is processed into html for the character's listing.
+
+## Sections and Footers
+
+The markdown and html formats support section headings as well as footer content. The footer content is inserted once at the end of the output, but the sections work a little differently. They are controlled by a sectioner function which is passed to the formatter. By default, this function returns the first letter of the character's last name (the last word in their name tag). Whenever the value returned by the function changes, a section header is output containing the new value.
