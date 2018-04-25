@@ -89,11 +89,11 @@ To make use of changeling-specific tags, be sure to include `@type Changeling` i
 
 ## @seeming [seeming name]
 
-Names the character's Seeming. Make sure it's in the default Seemings and Kiths file, or in the custom file supplied via settings.
+Names the character's Seeming. Make sure it's in the default changeling settings file, or in a custom file supplied via settings.
 
 ## @kith [kith name]
 
-Names the character's kith. Make sure it's in the default Seemings and Kiths file, or in the custom file supplied via settings.
+Names the character's kith. Make sure it's in the default changeling settings file, or in a custom file supplied via settings.
 
 ## @changeling \[seeming\] \[kith\]
 
