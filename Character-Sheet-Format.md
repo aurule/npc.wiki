@@ -81,6 +81,10 @@ Indicates that the character lives in a specific location within the main campai
 
 Indicates that the character has no permanent home.
 
+## @race
+
+Notes the character's race. This is mostly useful for D&D and other games where racial bonuses exist, but can be used for demographic data in any game.
+
 # Changeling-Specific Tags
 
 These tags store information that is unique to Changeling characters and are ignored when processing all other character types. The data in these tags is still stored, however, and will be present in the output of the `dump` command. The data will also be present in a json-formatted character listing.
