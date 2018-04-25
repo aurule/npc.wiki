@@ -137,6 +137,41 @@ Derivative of `@appearance`. Describes the character's mundane appearance.
 
 Derivative of `@appearance`. Describes the character's magical appearance to those able to perceive their faerie Mien.
 
+# Werewolf-Specific Tags
+
+## @auspice [auspice name]
+
+Names the character's Auspice. Make sure it's in the default werweolf settings file, or in a custom file supplied via settings.
+
+Auspice should not be included for Pure tribes, but must be included for tribes of the moon.
+
+## @werwolf [auspice]
+
+Shortcut for the following:
+
+```
+@type Werewolf
+@auspice [auspice]
+```
+
+## @tribe [tribe]
+
+Derivative of `@group`. Names the character's Tribe. Make sure it's in the default werewolf settings file or in a custom file included in the user or campaign settings.
+
+## @pack [pack name]
+
+Derivative of `@group`. Specifies that the character belongs to the named pack.
+
+## @lodge [lodge name]
+
+Derivative of `@group`. Specifies that the character belongs to the named lodge.
+
+# Spirit-Specific Tags
+
+## @ban [description]
+
+Describes the spirit's ban, a special vulnerability for them. This should be hidden in listings with `@hide ban` unless the players already know about it.
+
 # Directives
 
 Directives are just like tags, but instead of adding information about the character, they change the way the character is processed.
