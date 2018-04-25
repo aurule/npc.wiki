@@ -83,6 +83,8 @@ Indicates that the character has no permanent home.
 
 ## @race
 
+*Added in 1.4.0*
+
 Notes the character's race. This is mostly useful for D&D and other games where racial bonuses exist, but can be used for demographic data in any game.
 
 # Changeling-Specific Tags
@@ -149,11 +151,15 @@ To make use of werewolf-specific tags, be sure to include `@type Werewolf` in th
 
 ## @auspice [auspice name]
 
+*Added in 1.4.0*
+
 Names the character's Auspice. Make sure it's in the default werweolf settings file, or in a custom file supplied via settings.
 
 Auspice should not be included for Pure tribes, but must be included for tribes of the moon.
 
 ## @werwolf [auspice]
+
+*Added in 1.4.0*
 
 Shortcut for the following:
 
@@ -164,19 +170,27 @@ Shortcut for the following:
 
 ## @tribe [tribe]
 
+*Added in 1.4.0*
+
 Derivative of `@group`. Names the character's Tribe. Make sure it's in the default werewolf settings file or in a custom file included in the user or campaign settings.
 
 ## @pack [pack name]
 
+*Added in 1.4.0*
+
 Derivative of `@group`. Specifies that the character belongs to the named pack.
 
 ## @lodge [lodge name]
+
+*Added in 1.4.0*
 
 Derivative of `@group`. Specifies that the character belongs to the named lodge.
 
 # Spirit-Specific Tags
 
 ## @ban [description]
+
+*Added in 1.4.0*
 
 Describes the spirit's ban, a special vulnerability for them. This should be hidden in listings with `@hide ban` unless the players already know about it.
 
