@@ -143,6 +143,10 @@ Derivative of `@appearance`. Describes the character's magical appearance to tho
 
 # Werewolf-Specific Tags
 
+These tags store information that is unique to Werewolf characters and are ignored when processing all other character types. The data in these tags is still stored, however, and will be present in the output of the `dump` command regardless of character type. The data will also be present in a json-formatted character listing.
+
+To make use of werewolf-specific tags, be sure to include `@type Werewolf` in the character file.
+
 ## @auspice [auspice name]
 
 Names the character's Auspice. Make sure it's in the default werweolf settings file, or in a custom file supplied via settings.
